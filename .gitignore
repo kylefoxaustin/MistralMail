@@ -43,3 +43,12 @@ tmp/
 temp/
 cache/
 *.tmp
+
+# Raw data files (private)
+raw_data/
+*.pdf
+*.txt
+*.md
+raw_data/
+data/transcripts/
+data/blogs/

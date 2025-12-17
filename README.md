@@ -92,3 +92,37 @@ MIT License - See [LICENSE](LICENSE) file
 ---
 
 **Note**: This model is trained on personal data and should not be shared publicly.
+
+## RTX 5090 Support
+
+The NVIDIA RTX 5090 uses the new sm_120 architecture which requires special configuration:
+
+### Issue
+Standard PyTorch builds don't include sm_120 support, causing:
+- "no kernel image is available for execution on the device" errors
+- sm_120 architecture warnings
+
+### Solution
+Use PyTorch with CUDA 12.8:
+```bash
+pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+```
+
+### Note for Docker
+The included Dockerfile already handles this. If building from scratch:
+1. Use CUDA 12.8 compatible PyTorch
+2. Avoid BitsAndBytes quantization (not yet compatible with sm_120)
+3. Use float16 instead of 4-bit quantization
+
+### Verification
+```bash
+python3 -c "import torch; print(torch.cuda.is_available())"
+# Should return: True (ignore sm_120 warnings)
+```
+
+## Troubleshooting
+
+If you get CUDA errors on RTX 5090:
+1. Ensure PyTorch is installed with cu128 (not cu121 or cu124)
+2. Don't use BitsAndBytes quantization
+3. Load models with torch.float16 instead of 4-bit
